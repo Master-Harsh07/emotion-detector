@@ -15,6 +15,14 @@
   button:disabled{opacity:.4;cursor:not-allowed}
   button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   #status{color:var(--muted);margin:12px 0 16px;min-height:1.5em}
+  #stage{position:relative;display:none;margin-bottom:20px}
+  video{width:100%;max-height:380px;object-fit:cover;background:#000;border-radius:10px;display:block;transform:scaleX(-1)}
+  #big{position:absolute;left:12px;bottom:12px;background:rgba(20,33,61,.85);color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:1.2rem}
+  #big span{font-size:2rem;vertical-align:middle;margin-right:6px}
+  .bar{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;margin-bottom:8px}
+  .track{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
+  .track i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .bar small{color:var(--muted);text-align:right}
   footer{margin-top:40px;color:var(--muted);font-size:.9rem}
   a{color:inherit}
 </style>
@@ -25,8 +33,13 @@
   <p class="lead">Turn on your webcam and the page guesses your emotion in real time. Everything runs in your browser. No video is uploaded or saved.</p>
 
   <button id="start" disabled>Start camera</button>
-  <div id="status">Coming soon: camera and AI models.</div>
+  <div id="status">Loading face models…</div>
 
+  <div id="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="big"><span id="emoji">😐</span><b id="label">Neutral</b></div>
+  </div>
+  <div id="bars" aria-live="off"></div>
 
   <footer>
     Guesses are for fun, not science. Lighting and angle change the result. Built with
@@ -34,5 +47,67 @@
   </footer>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<script>
+const MODELS = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model/";
+const $ = id => document.getElementById(id);
+const status = $("status"), video = $("video");
+
+const EMOTIONS = {
+  neutral:"😐", happy:"😄", sad:"😢", angry:"😠",
+  fearful:"😨", disgusted:"🤢", surprised:"😲"
+};
+
+// build one bar for each emotion
+$("bars").innerHTML = Object.keys(EMOTIONS).map(k =>
+  `<div class="bar"><span>${EMOTIONS[k]} ${k[0].toUpperCase()+k.slice(1)}</span>
+   <div class="track"><i id="b-${k}"></i></div><small id="p-${k}">0%</small></div>`).join("");
+
+async function init(){
+  try{
+    await Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODELS),
+      faceapi.nets.faceExpressionNet.loadFromUri(MODELS)
+    ]);
+    status.textContent = "Ready. Click Start camera.";
+    $("start").disabled = false;
+  }catch(e){
+    console.error(e);
+    status.textContent = "Could not load models. Check your internet and open this through GitHub Pages or Live Server.";
+  }
+}
+
+$("start").addEventListener("click", async () => {
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+    video.srcObject = stream;
+    $("stage").style.display = "block";
+    $("start").disabled = true;
+    status.textContent = "Looking for your face…";
+    video.addEventListener("playing", detectLoop, {once:true});
+  }catch(e){
+    status.textContent = "Camera blocked. Click Allow when the browser asks.";
+  }
+});
+
+async function detectLoop(){
+  const options = new faceapi.TinyFaceDetectorOptions();
+  setInterval(async () => {
+    const r = await faceapi.detectSingleFace(video, options).withFaceExpressions();
+    if(!r){ status.textContent = "No face found. Look at the camera."; return; }
+    status.textContent = "Face found!";
+    let top = "neutral", best = 0;
+    for(const [k,v] of Object.entries(r.expressions)){
+      $("b-"+k).style.width = (v*100)+"%";
+      $("p-"+k).textContent = Math.round(v*100)+"%";
+      if(v > best){ best = v; top = k; }
+    }
+    $("emoji").textContent = EMOTIONS[top];
+    $("label").textContent = top[0].toUpperCase()+top.slice(1);
+  }, 200);
+}
+
+init();
+</script>
 </body>
 </html>
