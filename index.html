@@ -6,6 +6,7 @@
 <title>Emotion Detector</title>
 <style>
   :root{--bg:#eef0f3;--ink:#14213d;--accent:#fca311;--card:#fff;--muted:#5b6475}
+  @media (prefers-color-scheme:dark){:root{--bg:#10162a;--ink:#eef0f3;--card:#1a2340;--muted:#a3adc4}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
   main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
@@ -37,7 +38,7 @@
 
   <div id="stage">
     <video id="video" autoplay playsinline muted></video>
-    <div id="big"><span id="emoji">😐</span><b id="label">Neutral</b></div>
+    <div id="big"><span id="emoji">🙂</span><b id="label">Neutral</b></div>
   </div>
   <div id="bars" aria-live="off"></div>
 
@@ -54,7 +55,7 @@ const $ = id => document.getElementById(id);
 const status = $("status"), video = $("video");
 
 const EMOTIONS = {
-  neutral:"😐", happy:"😄", sad:"😢", angry:"😠",
+  neutral:"🙂", happy:"😄", sad:"😔", angry:"😠",
   fearful:"😨", disgusted:"🤢", surprised:"😲"
 };
 
@@ -111,3 +112,4 @@ init();
 </script>
 </body>
 </html>
+
