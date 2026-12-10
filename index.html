@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion Detector</title>
+<style>
+  :root{--bg:#eef0f3;--ink:#14213d;--accent:#fca311;--card:#fff;--muted:#5b6475}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  p.lead{color:var(--muted);margin:0 0 24px;max-width:52ch}
+  button{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  #status{color:var(--muted);margin:12px 0 16px;min-height:1.5em}
+  footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>What is your face saying?</h1>
+  <p class="lead">Turn on your webcam and the page guesses your emotion in real time. Everything runs in your browser. No video is uploaded or saved.</p>
+
+  <button id="start" disabled>Start camera</button>
+  <div id="status">Coming soon: camera and AI models.</div>
+
+
+  <footer>
+    Guesses are for fun, not science. Lighting and angle change the result. Built with
+    <a href="https://github.com/vladmandic/face-api">face-api.js</a>.
+  </footer>
+</main>
+
+</body>
+</html>
