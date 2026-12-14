@@ -37,6 +37,24 @@ Everything runs in your browser. Video is **never uploaded or stored**.
 - 🧠 face-api.js
 - 🌐 GitHub Pages
 
+## 🚀 Run It Locally
+
+```bash
+git clone https://github.com/Master-Harsh07/emotion-detector.git
+cd emotion-detector
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser and allow camera access.
+
+## 📁 Project Structure
+
+```
+emotion-detector/
+├── index.html   # page, styles and detection code
+└── README.md
+```
+
 ## ⚠️ Limitations
 
 Results depend on lighting, camera angle and how clearly your face is visible. It is a fun estimate, not a real measure of feelings.
