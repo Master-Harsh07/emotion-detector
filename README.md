@@ -1,23 +1,54 @@
-# Emotion Detector
+<div align="center">
 
-A website that reads your facial expression through the webcam
-and shows your emotion in real time.
+# 😊 Emotion Detector
 
-Live site: https://master-harsh07.github.io/emotion-detector/
+**Your facial expression, read in real time through your webcam!**
 
-## How it works
-The site uses face-api.js. A small neural network looks at the face
-and gives a probability for 7 emotions: neutral, happy, sad, angry,
-fearful, disgusted and surprised. The highest one is shown.
+🟨 **JavaScript** &nbsp;•&nbsp; 🧠 **face-api.js** &nbsp;•&nbsp; 🌐 **GitHub Pages**
 
-## Privacy
-Everything runs in your browser. Video is never uploaded or stored.
+### [▶️ Try It Live](https://master-harsh07.github.io/emotion-detector/)
 
-## Built with
-- HTML, CSS and JavaScript
-- face-api.js
-- GitHub Pages
+</div>
 
-## Limitations
-Results depend on lighting, camera angle and how clearly the face is
-visible. It is a fun estimate, not a real measure of feelings.
+---
+
+## 🎮 How to Use
+
+1. Open the live site.
+2. Allow camera access when your browser asks.
+3. Face the camera in good light.
+4. Watch your emotion appear on screen.
+
+## ⚙️ How It Works
+
+The site uses **face-api.js**. A small neural network looks at your face and gives a probability for 7 emotions. The highest one is shown.
+
+| 😐 | 😄 | 😢 | 😠 | 😨 | 🤢 | 😲 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Neutral | Happy | Sad | Angry | Fearful | Disgusted | Surprised |
+
+## 🔒 Privacy
+
+Everything runs in your browser. Video is **never uploaded or stored**.
+
+## 🛠️ Built With
+
+- 🧱 HTML, CSS and JavaScript
+- 🧠 face-api.js
+- 🌐 GitHub Pages
+
+## ⚠️ Limitations
+
+Results depend on lighting, camera angle and how clearly your face is visible. It is a fun estimate, not a real measure of feelings.
+
+## 🤖 Use of AI for Learning
+
+I used an AI assistant (Claude) as a learning helper to write and format this README.
+
+---
+
+<div align="center">
+
+Made by **Harsh** · ⭐ Star this repo if you enjoyed it!
+
+</div>
